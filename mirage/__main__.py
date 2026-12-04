@@ -33,7 +33,11 @@ def main(argv):
         if not cmd:
             print(__doc__)
             return 2
-        safety.require_approval(exp, f"{exp}: {' '.join(cmd)}\nLimits: {limits}")
+        try:
+            safety.require_approval(exp, f"{exp}: {' '.join(cmd)}\nLimits: {limits}")
+        except safety.ApprovalError as e:
+            print(f"Not approved ({e}). Nothing was run. To try again, rerun the command and type {exp} exactly.")
+            return 1
         result = safety.run_guarded(cmd, limits)
         print(f"{result.status} {result.reason} max_temp={result.max_temp_c} -> "
               f"{bench.record(exp, {'cmd': cmd, 'limits': asdict(limits), 'run': asdict(result)})}")
