@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRAGE monitor</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-1-fill: #cce3fd;
+  --warning: #fbb315; --critical: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-1-fill: #0e3d7e;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.kpi .label { color: var(--text-secondary); font-size: 13px; }
+.kpi .value { font-size: 28px; font-weight: 600; margin-top: 2px; }
+.kpi .note { color: var(--text-secondary); font-size: 12px; }
+.status { font-size: 12px; font-weight: 600; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.chart { position: relative; }
+.chart svg { width: 100%; height: 180px; display: block; overflow: visible; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; font-size: 12px; white-space: nowrap; display: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+th:first-child, td:first-child { text-align: left; }
+.meter { display: inline-block; width: 90px; height: 8px; background: var(--grid); border-radius: 4px;
+  vertical-align: middle; margin-left: 8px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--series-1); border-radius: 4px; }
+.savings { margin-top: 12px; }
+details { margin-top: 8px; color: var(--text-secondary); font-size: 13px; }
+.empty { color: var(--text-secondary); padding: 12px 0; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>MIRAGE monitor</h1>
+    <span class="sub" id="state">connecting…</span>
+    <label class="sub">Range
+      <select id="range">
+        <option value="3600">Last hour</option>
+        <option value="86400">Last 24 hours</option>
+        <option value="604800">Last 7 days</option>
+        <option value="2592000">Last 30 days</option>
+      </select>
+    </label>
+  </header>
+
+  <section class="kpis" aria-label="Current GPU state">
+    <div class="card kpi"><div class="label">GPU temperature</div><div class="value" id="k-temp">–</div><div class="note" id="k-temp-n"></div></div>
+    <div class="card kpi"><div class="label">GPU load</div><div class="value" id="k-util">–</div><div class="note" id="k-util-n"></div></div>
+    <div class="card kpi"><div class="label">Video memory</div><div class="value" id="k-mem">–</div><div class="note" id="k-mem-n"></div></div>
+    <div class="card kpi"><div class="label">Clock (SM)</div><div class="value" id="k-clock">–</div><div class="note">read-only; MIRAGE never changes clocks</div></div>
+  </section>
+
+  <section class="charts">
+    <div class="card"><h2>GPU load (%)</h2><div class="chart" id="c-util"></div></div>
+    <div class="card"><h2>GPU temperature (°C)</h2><div class="chart" id="c-temp"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Applications and games on the RTX 4060</h2>
+    <div class="sub">Averages over samples where the app was using the GPU. Active = minutes at ≥1% GPU load.</div>
+    <table>
+      <thead><tr><th>Application</th><th>Avg load</th><th>Peak load</th><th>Avg VRAM</th><th>Peak VRAM</th><th>Active</th></tr></thead>
+      <tbody id="apps"></tbody>
+    </table>
+  </section>
+
+  <section class="card savings">
+    <h2>Savings from MIRAGE</h2>
+    <div id="savings" class="empty"></div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 0) => v == null ? '–' : Number(v).toFixed(d);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function chart(el, pts, key, yMax, unit) {
+  const W = el.clientWidth || 400, H = 180, L = 32, R = 8, T = 8, B = 22;
+  if (!pts.length) { el.innerHTML = '<div class="empty">No samples in this range yet.</div>'; return; }
+  const t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1;
+  const x = t => L + (W - L - R) * ((t - t0) / Math.max(1, t1 - t0));
+  const y = v => T + (H - T - B) * (1 - Math.min(v, yMax) / yMax);
+  const valid = pts.filter(p => p[key] != null);
+  const line = valid.map((p, i) => (i ? 'L' : 'M') + x(p.t).toFixed(1) + ' ' + y(p[key]).toFixed(1)).join(' ');
+  const area = valid.length ? line + ` L${x(valid[valid.length-1].t).toFixed(1)} ${y(0)} L${x(valid[0].t).toFixed(1)} ${y(0)} Z` : '';
+  const ticks = [0, yMax / 2, yMax].map(v =>
+    `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/>` +
+    `<text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${v}</text>`).join('');
+  const tl = t => new Date(t * 1000).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${key} over time">${ticks}
+    <line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)"/>
+    <path d="${area}" fill="var(--series-1-fill)" opacity=".6"/>
+    <path d="${line}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>
+    <text x="${L}" y="${H-4}" font-size="11" fill="var(--text-secondary)">${tl(t0)}</text>
+    <text x="${W-R}" y="${H-4}" font-size="11" text-anchor="end" fill="var(--text-secondary)">${tl(t1)}</text>
+    <line class="xh" y1="${T}" y2="${H-B}" stroke="var(--axis)" visibility="hidden"/>
+    <circle class="dot" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>
+    <rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
+  const svg = el.querySelector('svg'), tip = el.querySelector('.tip'), xh = svg.querySelector('.xh'), dot = svg.querySelector('.dot');
+  svg.addEventListener('mousemove', e => {
+    const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) * W / r.width;
+    let best = valid[0]; for (const p of valid) if (Math.abs(x(p.t) - mx) < Math.abs(x(best.t) - mx)) best = p;
+    if (!best) return;
+    xh.setAttribute('x1', x(best.t)); xh.setAttribute('x2', x(best.t)); xh.setAttribute('visibility', 'visible');
+    dot.setAttribute('cx', x(best.t)); dot.setAttribute('cy', y(best[key])); dot.setAttribute('visibility', 'visible');
+    tip.textContent = `${new Date(best.t * 1000).toLocaleString()} · ${fmt(best[key], 1)} ${unit}`;
+    tip.style.display = 'block';
+    tip.style.left = Math.min(x(best.t) * r.width / W + 8, r.width - tip.offsetWidth) + 'px'; tip.style.top = '0px';
+  });
+  svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); });
+}
+
+async function refresh() {
+  let d;
+  try { d = await (await fetch('/api/summary?seconds=' + $('range').value)).json(); }
+  catch { $('state').textContent = 'monitor not reachable'; return; }
+  const l = d.latest, a = d.average;
+  const age = l ? d.now - l.t : null;
+  $('state').textContent = !l ? 'waiting for first sample…' : age > 30 ? `stale: last sample ${Math.round(age)} s ago`
+    : `live · ${a.samples} samples in range`;
+  if (l) {
+    $('k-temp').textContent = fmt(l.temp) + ' °C';
+    const lvl = l.temp >= 80 ? ['critical', '▲ above MIRAGE abort limit (80 °C)'] : l.temp >= 75 ? ['warning', '▲ above MIRAGE reduce limit (75 °C)'] : null;
+    $('k-temp-n').innerHTML = (lvl ? `<span class="status" style="color:var(--${lvl[0]})">${lvl[1]}</span> · ` : '') + `avg ${fmt(a.temp)} · max ${fmt(a.temp_max)} °C`;
+    $('k-util').textContent = fmt(l.util) + ' %';
+    $('k-util-n').textContent = `avg ${fmt(a.util, 1)} % in range`;
+    $('k-mem').textContent = fmt(l.mem_used / 1024, 1) + ' GB';
+    $('k-mem-n').textContent = `of ${fmt(l.mem_total / 1024, 1)} GB · avg ${fmt(a.mem_used / 1024, 1)} GB`;
+    $('k-clock').textContent = fmt(l.clock) + ' MHz';
+  }
+  chart($('c-util'), d.series, 'util', 100, '%');
+  chart($('c-temp'), d.series, 'temp', 100, '°C');
+  $('apps').innerHTML = d.apps.length ? d.apps.map(p => `<tr><td>${esc(p.name)}</td>
+    <td>${fmt(p.util_avg, 1)} %<span class="meter" aria-hidden="true"><i style="width:${Math.min(100, p.util_avg)}%"></i></span></td>
+    <td>${fmt(p.util_max)} %</td><td>${fmt(p.vram_avg)} MB</td><td>${fmt(p.vram_max)} MB</td><td>${fmt(p.active_min, 1)} min</td></tr>`).join('')
+    : '<tr><td colspan="6" class="empty">No applications recorded in this range yet.</td></tr>';
+  $('savings').textContent = d.savings.length ? '' :
+    'Nothing saved yet. MIRAGE has no active optimisation, so there is nothing to credit. ' +
+    'Savings will appear here only from measured experiments (memory or time vs. a baseline), never from estimates.';
+}
+$('range').addEventListener('change', refresh);
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>
