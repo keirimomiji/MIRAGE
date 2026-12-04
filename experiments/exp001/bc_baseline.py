@@ -97,8 +97,18 @@ def as_rgb(a):
     return a if a.ndim == 3 else np.dstack([a, a, a])
 
 
+def unit_normal_rgb(n):
+    """Re-encode a normal map as unit vectors. Source maps are not unit length (mean ~0.91), so
+    without this a codec that rebuilds Z (BC5) is penalised for length, not direction."""
+    v = n.astype(np.float64) / 255 * 2 - 1
+    v /= np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-8)
+    return np.round((v + 1) / 2 * 255).astype(np.uint8)
+
+
 def channel_metrics(name, ref, test):
     """ref/test as HxWx3 uint8 in the channel's natural encoding."""
+    if name == "Normal":
+        ref, test = unit_normal_rgb(ref), unit_normal_rgb(test)
     m = {"psnr_db": psnr(ref, test), "flip_mean": flip_mean(ref, test)}
     if name == "Normal":
         m["normal_angle_deg"] = normal_angle_deg(ref, test)

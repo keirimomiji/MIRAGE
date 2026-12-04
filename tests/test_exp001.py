@@ -22,6 +22,11 @@ class Helpers(unittest.TestCase):
         up = np.array([[[128, 128, 0]]], np.uint8)          # x=y≈0 -> z≈1
         self.assertGreaterEqual(bc.unpack_normal_xy(up[..., :2])[0, 0, 2], 254)
 
+    def test_normal_length_ignored(self):
+        short = np.array([[[128, 128, 230]]], np.uint8)     # points +Z, length ~0.8
+        unit = np.array([[[128, 128, 255]]], np.uint8)      # same direction, unit length
+        self.assertEqual(bc.channel_metrics("Normal", short, unit)["psnr_db"], float("inf"))
+
     def test_metrics(self):
         a = np.full((4, 4, 3), 100, np.uint8)
         self.assertEqual(bc.psnr(a, a), float("inf"))
