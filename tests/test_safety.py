@@ -99,6 +99,16 @@ class Approval(unittest.TestCase):
         require_approval("EXP-001", "x", ask=lambda _: " EXP-001 ", interactive=True)
 
 
+class RunArgs(unittest.TestCase):
+    """Only invalid argument lists: these return before approval and never start a process."""
+
+    def test_bad_timeouts_rejected(self):
+        from mirage.__main__ import main
+        for opts in (["--timeout", "99999"], ["--timeout", "0"], ["--timeout", "x"], ["--other", "5"]):
+            self.assertEqual(main(["run", "EXP-T", *opts, "--", "cmd"]), 2, opts)
+        self.assertEqual(main(["run", "EXP-T", "--timeout", "60", "--"]), 2)  # no command
+
+
 class Bench(unittest.TestCase):
     def test_summarize(self):
         self.assertEqual(bench.summarize([3, 1, 2])["median"], 2)

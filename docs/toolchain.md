@@ -15,6 +15,22 @@ installs to `C:\Program Files (x86)\Windows Kits` (1.7 GB measured). Nothing is 
 
 The SDK build also downloads DXC and Slang shader compilers from GitHub (ShaderMake), into its build folder.
 
+## WSL2 (for running NTC tools; Smart App Control blocks them on Windows, F-004)
+
+| Tool | Version | Location |
+|---|---|---|
+| WSL | 3.0.5 (kernel 6.18.58) | Windows component (`C:\Program Files\WSL`, 1.1 GB, cannot be moved) |
+| Ubuntu | 24.04.5 LTS | `D:\WSL\Ubuntu-24.04\ext4.vhdx` |
+| Build tools, X11 headers, CUDA 13.3.1 subset | Ubuntu packages; CUDA in `/opt/cuda-13.3.1` (SHA-256 checked) | inside the VHDX |
+| RTXNTC `ntc-cli` | commit `8311b54`, `/opt/RTXNTC` | inside the VHDX |
+
+```powershell
+wsl -d Ubuntu-24.04 -u root -- bash /mnt/d/MIRAGE/scripts/wsl_setup.sh
+wsl -d Ubuntu-24.04 -u root -- bash /mnt/d/MIRAGE/scripts/wsl_build_ntc.sh
+```
+
+The GPU is reached through the Windows driver (`/usr/lib/wsl/lib/libcuda.so`); no Linux driver is installed.
+
 ## Build the NTC SDK
 
 ```bat

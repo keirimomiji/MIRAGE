@@ -140,6 +140,18 @@ so none of them was chosen with knowledge of NTC results.
   stronger baseline because it is smaller; the measurement shows it is the same size for 2 of 3 materials
   and has worse ꟻLIP for all 3. Requiring both is stricter, and chosen without NTC data.
 
+### H1 procedure (fixed 2026-12-04, before any NTC run)
+
+- Script: `scripts/exp001_ntc_h1.sh` (WSL2, `ntc-cli` commit `8311b54`). For each material, compress the
+  SDK manifest with `--generateMips --compress --bitsPerPixel B --decompress`, for
+  **B ∈ {2, 3, 4, 5, 6, 8, 10, 12, 14}**, and save the decoded mip-0 images (PNG, lossless) and the
+  `.ntc` file. `--bitsPerPixel` requests the closest configuration; the measured file size is what counts.
+- NTC memory = `.ntc` file size in bytes (full mip chain); cross-checked against `ntc-cli --describe`.
+- Scoring: the same `channel_metrics` code as the BCn baseline (unit-vector normals, A1).
+- Per material and per BCn layout: the smallest B whose material ꟻLIP ≤ that layout's ꟻLIP.
+  H1 holds if, on the median material and against **both** layouts, NTC bytes at that B are ≤ 50% of the
+  layout's bytes. If no B ≤ 14 reaches BCn quality, H1 fails for that material.
+
 ## Prerequisites (need human approval to install)
 
 Visual Studio 2022 C++ build tools, CMake, CUDA Toolkit (check the SDK README for whether compression
@@ -147,6 +159,11 @@ needs it), Vulkan SDK or a DX12 Agility SDK preview as the SDK requires, Compres
 `flip-evaluator` (pip). All free.
 
 ## Safety plan
+
+H1 runs inside WSL2 (Ubuntu 24.04, `D:\WSL`) because Smart App Control blocks the Windows binaries
+(F-004): `py -m mirage run EXP-001 -- wsl -d Ubuntu-24.04 -- <command>`. Measured 2026-12-04 with CPU-only
+`sleep` jobs: killing `wsl.exe` (what the guard does) also ends the Linux process and its children.
+Untested fallback if a process hangs inside the driver: `wsl --terminate Ubuntu-24.04`.
 
 All GPU runs via `py -m mirage run EXP-001 -- <command>` (reduce 75 °C / abort 80 °C / telemetry-loss
 abort / VRAM budget 85% / 120 s timeout / interactive approval). Never unattended.
