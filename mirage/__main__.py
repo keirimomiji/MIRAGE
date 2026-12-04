@@ -39,7 +39,10 @@ def main(argv):
             print(f"Not approved ({e}). Nothing was run. To try again, rerun the command and type {exp} exactly.")
             return 1
         result = safety.run_guarded(cmd, limits)
-        print(f"{result.status} {result.reason} max_temp={result.max_temp_c} -> "
+        status = result.status
+        if status == "completed" and result.returncode != 0:
+            status = f"failed (the command exited with code {result.returncode})"
+        print(f"{status} {result.reason} max_temp={result.max_temp_c} -> "
               f"{bench.record(exp, {'cmd': cmd, 'limits': asdict(limits), 'run': asdict(result)})}")
         return 0 if result.status == "completed" and result.returncode == 0 else 1
     print(__doc__)

@@ -17,7 +17,8 @@ for m in MetalPlates013 PavingStones070 Tiles135D; do
     mkdir -p "$d"
     echo "$(date +%T) $m ${bpp} bpp"
     "$CLI" --loadManifest "$SRC/$m/Manifest.json" --generateMips --compress --bitsPerPixel "$bpp" \
-           --decompress --saveCompressed "$d/$m.ntc" --saveImages "$d" --imageFormat PNG > "$d/log.txt" 2>&1
+           --decompress --saveCompressed "$d/$m.ntc" --saveImages "$d" --imageFormat PNG --bcFormat none > "$d/log.txt" 2>&1 \
+      || { echo "ntc-cli failed, see $d/log.txt"; tail -3 "$d/log.txt"; exit 1; }
     touch "$d/done"
   done
 done

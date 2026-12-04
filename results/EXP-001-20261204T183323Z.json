@@ -1,0 +1,169 @@
+{
+  "experiment": "EXP-001",
+  "utc": "2026-12-04T18:33:23.584950+00:00",
+  "environment": {
+    "git_commit": "4c93e8dfb127a87dc264c28e0d69632d964a0798",
+    "git_dirty": false,
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 4060, 610.88, 8188 MiB"
+  },
+  "raw": {
+    "cmd": [
+      "wsl",
+      "-d",
+      "Ubuntu-24.04",
+      "-u",
+      "root",
+      "--",
+      "bash",
+      "/mnt/d/MIRAGE/scripts/exp001_ntc_h1.sh"
+    ],
+    "limits": {
+      "reduce_temp_c": 75.0,
+      "abort_temp_c": 80.0,
+      "start_below_c": 55.0,
+      "max_mem_frac": 0.85,
+      "max_runtime_s": 1800.0,
+      "cooldown_timeout_s": 600.0,
+      "poll_s": 1.0
+    },
+    "run": {
+      "status": "completed",
+      "reason": "",
+      "returncode": 1,
+      "duration_s": 14.817930199998955,
+      "max_temp_c": 45.0,
+      "reduce_triggered": false,
+      "samples": [
+        {
+          "t_s": 0.004,
+          "temp_c": 44.0,
+          "mem_used_mib": 2165.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 0.0,
+          "sm_clock_mhz": 210.0,
+          "power_w": null
+        },
+        {
+          "t_s": 1.056,
+          "temp_c": 44.0,
+          "mem_used_mib": 2163.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 0.0,
+          "sm_clock_mhz": 210.0,
+          "power_w": null
+        },
+        {
+          "t_s": 2.106,
+          "temp_c": 44.0,
+          "mem_used_mib": 2166.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 0.0,
+          "sm_clock_mhz": 210.0,
+          "power_w": null
+        },
+        {
+          "t_s": 3.159,
+          "temp_c": 44.0,
+          "mem_used_mib": 2164.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 15.0,
+          "sm_clock_mhz": 210.0,
+          "power_w": null
+        },
+        {
+          "t_s": 4.213,
+          "temp_c": 44.0,
+          "mem_used_mib": 2164.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 0.0,
+          "sm_clock_mhz": 210.0,
+          "power_w": null
+        },
+        {
+          "t_s": 5.273,
+          "temp_c": 44.0,
+          "mem_used_mib": 2151.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 9.0,
+          "sm_clock_mhz": 210.0,
+          "power_w": null
+        },
+        {
+          "t_s": 6.333,
+          "temp_c": 44.0,
+          "mem_used_mib": 2125.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 17.0,
+          "sm_clock_mhz": 360.0,
+          "power_w": null
+        },
+        {
+          "t_s": 7.389,
+          "temp_c": 44.0,
+          "mem_used_mib": 2104.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 9.0,
+          "sm_clock_mhz": 360.0,
+          "power_w": null
+        },
+        {
+          "t_s": 8.449,
+          "temp_c": 45.0,
+          "mem_used_mib": 2065.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 14.0,
+          "sm_clock_mhz": 2475.0,
+          "power_w": null
+        },
+        {
+          "t_s": 9.521,
+          "temp_c": 45.0,
+          "mem_used_mib": 2061.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 0.0,
+          "sm_clock_mhz": 2475.0,
+          "power_w": null
+        },
+        {
+          "t_s": 10.579,
+          "temp_c": 44.0,
+          "mem_used_mib": 2063.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 12.0,
+          "sm_clock_mhz": 645.0,
+          "power_w": null
+        },
+        {
+          "t_s": 11.637,
+          "temp_c": 44.0,
+          "mem_used_mib": 2063.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 0.0,
+          "sm_clock_mhz": 420.0,
+          "power_w": null
+        },
+        {
+          "t_s": 12.682,
+          "temp_c": 44.0,
+          "mem_used_mib": 2063.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 0.0,
+          "sm_clock_mhz": 270.0,
+          "power_w": null
+        },
+        {
+          "t_s": 13.743,
+          "temp_c": 44.0,
+          "mem_used_mib": 2156.0,
+          "mem_total_mib": 8188.0,
+          "util_pct": 5.0,
+          "sm_clock_mhz": 210.0,
+          "power_w": null
+        }
+      ]
+    }
+  }
+}
