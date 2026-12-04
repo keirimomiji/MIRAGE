@@ -65,7 +65,22 @@ before MIRAGE invests in anything built on top of it.
 
 ## 9. Raw results
 
-`results/EXP-001-*.json` (not yet produced).
+**BCn baseline (CPU, measured 2026-12-04):** `results/EXP-001-bc-baseline-20261204T175326Z.json`
+(clean tree, commit with the unit-normal metric). Superseded runs kept as raw records:
+`…171635Z.json` (normal metric artefact, see [F-005](../failure-log.md#f-005)) and `…175248Z.json`
+(same numbers as the official run, but produced from an uncommitted tree).
+
+| Material | Layout | bits/texel | MiB incl. mips (2048²) | Material ꟻLIP ↓ | Normal angle error |
+|---|---|---|---|---|---|
+| MetalPlates013 | sdk_manifest | 32 | 21.33 | 0.0079 | 0.77° |
+| MetalPlates013 | packed | 28 | 18.67 | 0.0086 | 0.37° |
+| PavingStones070 | sdk_manifest | 28 | 18.67 | 0.0184 | 2.92° |
+| PavingStones070 | packed | 28 | 18.67 | 0.0245 | 2.52° |
+| Tiles135D | sdk_manifest | 28 | 18.67 | 0.0110 | 1.16° |
+| Tiles135D | packed | 28 | 18.67 | 0.0193 | 1.32° |
+
+Neither layout dominates: *packed* is smaller only for the one material with a metalness map, and its
+ꟻLIP is worse for all three. NTC data: none yet (blocked, F-004; WSL2 route in progress).
 
 ## 10. Energy and memory
 
@@ -115,6 +130,15 @@ so none of them was chosen with knowledge of NTC results.
    step, not CPU-side preparation.
 8. BC encoding: Compressonator 4.6.0 CLI (MIT), `-EncodeWith CPU`, BC7 `-Quality 1.0`, CPU decode.
    sRGB flags are ignored: data are compared in stored space for both codecs.
+
+### Amendment A1 (2026-12-04, after the BCn baseline, before any NTC data)
+
+- **Normals are scored as unit vectors** (reference and decoded both normalised) for ꟻLIP and PSNR.
+  The source normal maps are not unit length (mean 0.91), which made Z-rebuilding codecs look worse
+  for length rather than direction (F-005). Applies equally to NTC.
+- **H1 must hold against both BCn layouts**, not only *packed*. Clarification 1 assumed *packed* is the
+  stronger baseline because it is smaller; the measurement shows it is the same size for 2 of 3 materials
+  and has worse ꟻLIP for all 3. Requiring both is stricter, and chosen without NTC data.
 
 ## Prerequisites (need human approval to install)
 

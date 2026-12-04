@@ -20,6 +20,14 @@ reads it from.
 clock-frequency tuning, which MIRAGE safety rules forbid, and it needs power telemetry (F-001).
 Parameter-only tuning remains allowed.
 
+## F-005
+
+**2026-12-04 — Normal-map metric artefact in the first BCn baseline run.** ꟻLIP/PSNR were computed on the
+raw RGB of normal maps. The SDK's source normals are not unit length (mean 0.91, 5th percentile 0.78), so
+the BC5 layout, which rebuilds Z as a unit vector, scored 2–8× worse on ꟻLIP even where its angular error
+was lower. Fixed by scoring unit vectors (EXP-001 amendment A1); the first run's file is kept as a raw
+record. Lesson: check what a metric measures on each channel type before comparing codecs.
+
 ## F-004
 
 **2026-12-04 — Windows Smart App Control blocks the NTC SDK tools.** SAC is *On* on the MIRAGE PC. It

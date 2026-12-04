@@ -1,0 +1,414 @@
+{
+  "experiment": "EXP-001-bc-baseline",
+  "utc": "2026-12-04T17:53:26.097492+00:00",
+  "environment": {
+    "git_commit": "de1184e223f23dec139730a0e246d141cbb696c1",
+    "git_dirty": true,
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 4060, 610.88, 8188 MiB"
+  },
+  "raw": {
+    "tool": "D:\\Tools\\Compressonator\\compressonatorcli-4.6.0-win64\\compressonatorcli.exe",
+    "flip_evaluator": null,
+    "materials": {
+      "MetalPlates013": {
+        "width": 2048,
+        "height": 2048,
+        "channels": [
+          "Albedo",
+          "Normal",
+          "Occlusion",
+          "Roughness",
+          "Metalness",
+          "Displacement"
+        ],
+        "layouts": {
+          "sdk_manifest": {
+            "textures": [
+              {
+                "name": "Occlusion",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              },
+              {
+                "name": "Albedo",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Displacement",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              },
+              {
+                "name": "Metalness",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              },
+              {
+                "name": "Normal",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Roughness",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              }
+            ],
+            "channels": {
+              "Occlusion": {
+                "psnr_db": 64.81251725531821,
+                "flip_mean": 0.00024977821158245206
+              },
+              "Albedo": {
+                "psnr_db": 47.37329674083665,
+                "flip_mean": 0.014738284982740879
+              },
+              "Displacement": {
+                "psnr_db": 59.76978565772005,
+                "flip_mean": 0.0006214565364643931
+              },
+              "Metalness": {
+                "psnr_db": 43.46269701153956,
+                "flip_mean": 0.005537401419132948
+              },
+              "Normal": {
+                "psnr_db": 44.92550588140287,
+                "flip_mean": 0.016329245641827583,
+                "normal_angle_deg": 0.7681775790756926
+              },
+              "Roughness": {
+                "psnr_db": 48.23851022845767,
+                "flip_mean": 0.009807784110307693
+              }
+            },
+            "total_bytes_with_mips": 22369728,
+            "bits_per_texel_base": 32.0,
+            "material_flip_mean": 0.007880658483675992
+          },
+          "packed": {
+            "textures": [
+              {
+                "name": "Albedo",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "NormalXY",
+                "format": "BC5",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "ORM",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Displacement",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              }
+            ],
+            "channels": {
+              "Albedo": {
+                "psnr_db": 47.37329674083665,
+                "flip_mean": 0.014738284982740879
+              },
+              "Normal": {
+                "psnr_db": 45.60678616044429,
+                "flip_mean": 0.011165864765644073,
+                "normal_angle_deg": 0.3684530593539209
+              },
+              "Occlusion": {
+                "psnr_db": 51.265267095779414,
+                "flip_mean": 0.0067327385768294334
+              },
+              "Roughness": {
+                "psnr_db": 44.96865444630379,
+                "flip_mean": 0.012723185122013092
+              },
+              "Metalness": {
+                "psnr_db": 46.63244729031693,
+                "flip_mean": 0.005849175620824099
+              },
+              "Displacement": {
+                "psnr_db": 59.76978565772005,
+                "flip_mean": 0.0006214565364643931
+              }
+            },
+            "total_bytes_with_mips": 19573512,
+            "bits_per_texel_base": 28.0,
+            "material_flip_mean": 0.008638450934085995
+          }
+        }
+      },
+      "PavingStones070": {
+        "width": 2048,
+        "height": 2048,
+        "channels": [
+          "Albedo",
+          "Normal",
+          "Occlusion",
+          "Roughness",
+          "Displacement"
+        ],
+        "layouts": {
+          "sdk_manifest": {
+            "textures": [
+              {
+                "name": "Occlusion",
+                "format": "BC1",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              },
+              {
+                "name": "Albedo",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Displacement",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              },
+              {
+                "name": "Normal",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Roughness",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              }
+            ],
+            "channels": {
+              "Occlusion": {
+                "psnr_db": 36.99122719741622,
+                "flip_mean": 0.013312838040292263
+              },
+              "Albedo": {
+                "psnr_db": 40.4932162656514,
+                "flip_mean": 0.026782026514410973
+              },
+              "Displacement": {
+                "psnr_db": 54.37401139311001,
+                "flip_mean": 0.002874105703085661
+              },
+              "Normal": {
+                "psnr_db": 33.40572759363171,
+                "flip_mean": 0.040250033140182495,
+                "normal_angle_deg": 2.9217304246707894
+              },
+              "Roughness": {
+                "psnr_db": 50.362752631231004,
+                "flip_mean": 0.00890363473445177
+              }
+            },
+            "total_bytes_with_mips": 19573512,
+            "bits_per_texel_base": 28.0,
+            "material_flip_mean": 0.01842452762648463
+          },
+          "packed": {
+            "textures": [
+              {
+                "name": "Albedo",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "NormalXY",
+                "format": "BC5",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "ORM",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Displacement",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              }
+            ],
+            "channels": {
+              "Albedo": {
+                "psnr_db": 40.4932162656514,
+                "flip_mean": 0.026782026514410973
+              },
+              "Normal": {
+                "psnr_db": 32.369515705868814,
+                "flip_mean": 0.07199575752019882,
+                "normal_angle_deg": 2.5189498473674528
+              },
+              "Occlusion": {
+                "psnr_db": 46.42676640079557,
+                "flip_mean": 0.008172850124537945
+              },
+              "Roughness": {
+                "psnr_db": 44.41640402398691,
+                "flip_mean": 0.012515375390648842
+              },
+              "Displacement": {
+                "psnr_db": 54.37401139311001,
+                "flip_mean": 0.002874105703085661
+              }
+            },
+            "total_bytes_with_mips": 19573512,
+            "bits_per_texel_base": 28.0,
+            "material_flip_mean": 0.024468023050576448
+          }
+        }
+      },
+      "Tiles135D": {
+        "width": 2048,
+        "height": 2048,
+        "channels": [
+          "Albedo",
+          "Normal",
+          "Occlusion",
+          "Roughness",
+          "Displacement"
+        ],
+        "layouts": {
+          "sdk_manifest": {
+            "textures": [
+              {
+                "name": "Occlusion",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              },
+              {
+                "name": "Albedo",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Displacement",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              },
+              {
+                "name": "Normal",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Roughness",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              }
+            ],
+            "channels": {
+              "Occlusion": {
+                "psnr_db": 54.28643991011956,
+                "flip_mean": 0.0036384828854352236
+              },
+              "Albedo": {
+                "psnr_db": 49.941479695400275,
+                "flip_mean": 0.012540743686258793
+              },
+              "Displacement": {
+                "psnr_db": 50.088028889407134,
+                "flip_mean": 0.005816219374537468
+              },
+              "Normal": {
+                "psnr_db": 40.80123200935554,
+                "flip_mean": 0.02069845050573349,
+                "normal_angle_deg": 1.1646260726345194
+              },
+              "Roughness": {
+                "psnr_db": 43.07117056784527,
+                "flip_mean": 0.01235539373010397
+              }
+            },
+            "total_bytes_with_mips": 19573512,
+            "bits_per_texel_base": 28.0,
+            "material_flip_mean": 0.01100985803641379
+          },
+          "packed": {
+            "textures": [
+              {
+                "name": "Albedo",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "NormalXY",
+                "format": "BC5",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "ORM",
+                "format": "BC7",
+                "bytes_with_mips": 5592432,
+                "bytes_base": 4194304
+              },
+              {
+                "name": "Displacement",
+                "format": "BC4",
+                "bytes_with_mips": 2796216,
+                "bytes_base": 2097152
+              }
+            ],
+            "channels": {
+              "Albedo": {
+                "psnr_db": 49.941479695400275,
+                "flip_mean": 0.012540743686258793
+              },
+              "Normal": {
+                "psnr_db": 38.016787902645895,
+                "flip_mean": 0.0538460835814476,
+                "normal_angle_deg": 1.3193152100458554
+              },
+              "Occlusion": {
+                "psnr_db": 45.44556129348581,
+                "flip_mean": 0.01206224225461483
+              },
+              "Roughness": {
+                "psnr_db": 45.83923809516152,
+                "flip_mean": 0.012192447669804096
+              },
+              "Displacement": {
+                "psnr_db": 50.088028889407134,
+                "flip_mean": 0.005816219374537468
+              }
+            },
+            "total_bytes_with_mips": 19573512,
+            "bits_per_texel_base": 28.0,
+            "material_flip_mean": 0.019291547313332557
+          }
+        }
+      }
+    }
+  }
+}
