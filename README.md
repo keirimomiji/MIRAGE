@@ -1,3 +1,5 @@
+![MIRAGE](docs/images/banner.jpg)
+
 # MIRAGE
 
 **MIRAGE is an open research project about getting more out of affordable graphics cards.** It tests

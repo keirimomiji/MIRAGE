@@ -57,8 +57,9 @@ def encode_decode(rgb, fmt, name):
         args = [str(CLI), "-noprogress", "-EncodeWith", "CPU", "-fd", fmt]
         if fmt == "BC7":
             args += ["-Quality", "1.0"]  # highest quality: the strongest baseline
-        subprocess.run(args + [str(src), str(dds)], check=True, capture_output=True)
-        subprocess.run([str(CLI), "-noprogress", str(dds), str(out)], check=True, capture_output=True)
+        low = {"creationflags": getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)}  # keep the PC responsive
+        subprocess.run(args + [str(src), str(dds)], check=True, capture_output=True, **low)
+        subprocess.run([str(CLI), "-noprogress", str(dds), str(out)], check=True, capture_output=True, **low)
     dec = np.asarray(Image.open(out).convert("RGB"))
     assert dec.shape == rgb.shape, (dec.shape, rgb.shape)
     return dec
