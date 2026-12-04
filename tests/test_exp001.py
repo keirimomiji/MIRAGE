@@ -11,6 +11,22 @@ bc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bc)
 
 
+h1_spec = importlib.util.spec_from_file_location(
+    "ntc_h1", Path(__file__).resolve().parents[1] / "experiments" / "exp001" / "ntc_h1.py")
+h1 = importlib.util.module_from_spec(h1_spec)
+h1_spec.loader.exec_module(h1)
+
+
+class H1Rule(unittest.TestCase):
+    def test_smallest_bitrate_reaching_quality(self):
+        layout = {"material_flip_mean": 0.02, "total_bytes_with_mips": 1000}
+        pts = [{"bpp": 2, "bytes": 100, "material_flip_mean": 0.05},
+               {"bpp": 4, "bytes": 200, "material_flip_mean": 0.02},   # first to reach it
+               {"bpp": 8, "bytes": 400, "material_flip_mean": 0.01}]
+        self.assertEqual(h1.h1_for(pts, layout), {"reached": True, "bpp": 4, "ratio": 0.2})
+        self.assertFalse(h1.h1_for(pts[:1], layout)["reached"])
+
+
 class Helpers(unittest.TestCase):
     def test_sizes(self):
         self.assertEqual(bc.bytes_base("BC7", 2048, 2048), 2048 * 2048)          # 8 bpp
