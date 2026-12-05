@@ -49,6 +49,7 @@ results/                  raw JSON results with recorded environment
 py -m unittest discover -s tests       # CPU-only
 py -m mirage telemetry                 # read-only GPU check
 py -m mirage monitor                   # read-only dashboard: http://127.0.0.1:17865
+py -m mirage fps aces.exe --label native   # record a game's frame times (needs admin or Performance Log Users)
 py -m mirage run EXP-001 -- <command>  # guarded GPU run; asks a human to type the experiment ID
 ```
 

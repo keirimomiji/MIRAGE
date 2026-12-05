@@ -34,6 +34,24 @@ class Monitor(unittest.TestCase):
         self.assertEqual(s["average"]["samples"], 3)
         self.assertEqual(s["savings"], [])
 
+    def test_gains_only_against_measured_native(self):
+        def cap(label, fps, shown=None):
+            return {"process": "aces.exe", "label": label, "rendered_fps": fps, "displayed_fps": shown}
+        g = monitor.measured_gains([cap("native", 60), cap("native", 62), cap("dlss-perf", 90),
+                                    cap("framegen", 61, 118), {"process": "x.exe", "label": "dlss",
+                                                                "rendered_fps": 99, "displayed_fps": None}])
+        by = {x["label"]: x for x in g}
+        self.assertEqual(set(by), {"dlss-perf", "framegen"})  # x.exe has no native run: no claim
+        self.assertEqual(by["dlss-perf"]["rendered_x"], round(90 / 61, 2))
+        self.assertEqual((by["framegen"]["rendered_x"], by["framegen"]["displayed_x"]),
+                         (round(61 / 61, 2), round(118 / 61, 2)))
+
+    def test_broken_session_file_ignored(self):
+        import tempfile, pathlib
+        with tempfile.TemporaryDirectory() as d:
+            pathlib.Path(d, "EXP-002-bad.json").write_text("{not json")
+            self.assertEqual(monitor.game_sessions(d), [])
+
 
 if __name__ == "__main__":
     unittest.main()

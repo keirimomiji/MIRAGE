@@ -91,7 +91,21 @@ details { margin-top: 8px; color: var(--text-secondary); font-size: 13px; }
   </section>
 
   <section class="card savings">
-    <h2>Savings from MIRAGE</h2>
+    <h2>Game sessions</h2>
+    <div class="sub">Frame-time captures from <code>py -m mirage fps GAME.exe --label SETTING</code>. Rendered = frames the game drew; on screen includes generated frames.</div>
+    <table>
+      <thead><tr><th>When</th><th>Game</th><th>Setting</th><th>Rendered FPS</th><th>1% low</th><th>On screen</th><th>Bottleneck</th></tr></thead>
+      <tbody id="sessions"></tbody>
+    </table>
+  </section>
+
+  <section class="card savings">
+    <h2>Measured gains</h2>
+    <div class="sub">Each setting vs the same game's captures labelled <b>native</b>. Medians of captures; nothing estimated.</div>
+    <table id="gains-table" hidden>
+      <thead><tr><th>Game</th><th>Setting</th><th>Captures</th><th>Native FPS</th><th>Rendered FPS</th><th>Rendered gain</th><th>On-screen gain</th></tr></thead>
+      <tbody id="gains"></tbody>
+    </table>
     <div id="savings" class="empty"></div>
   </section>
 </div>
@@ -161,9 +175,19 @@ async function refresh() {
     <td>${fmt(p.util_avg, 1)} %<span class="meter" aria-hidden="true"><i style="width:${Math.min(100, p.util_avg)}%"></i></span></td>
     <td>${fmt(p.util_max)} %</td><td>${fmt(p.vram_avg)} MB</td><td>${fmt(p.vram_max)} MB</td><td>${fmt(p.active_min, 1)} min</td></tr>`).join('')
     : '<tr><td colspan="6" class="empty">No applications recorded in this range yet.</td></tr>';
+  $('sessions').innerHTML = d.sessions.length ? d.sessions.map(s => `<tr>
+    <td>${esc(new Date(s.utc).toLocaleString())}</td><td>${esc(s.process)}</td><td>${esc(s.label)}</td>
+    <td>${fmt(s.rendered_fps, 1)}</td><td>${fmt(s.one_percent_low_fps, 1)}</td><td>${fmt(s.displayed_fps, 1)}</td>
+    <td>${esc(s.bottleneck ?? '–')}</td></tr>`).join('')
+    : '<tr><td colspan="7" class="empty">No game captures yet.</td></tr>';
+  const x = v => v == null ? '–' : `${fmt(v, 2)}×`;
+  $('gains-table').hidden = !d.savings.length;
+  $('gains').innerHTML = d.savings.map(g => `<tr><td>${esc(g.process)}</td><td>${esc(g.label)}</td>
+    <td>${g.captures}</td><td>${fmt(g.native_fps, 1)}</td><td>${fmt(g.rendered_fps, 1)}</td>
+    <td>${x(g.rendered_x)}</td><td>${x(g.displayed_x)}</td></tr>`).join('');
   $('savings').textContent = d.savings.length ? '' :
-    'Nothing saved yet. MIRAGE has no active optimisation, so there is nothing to credit. ' +
-    'Savings will appear here only from measured experiments (memory or time vs. a baseline), never from estimates.';
+    'No measured gains yet. Capture a game once with --label native and once per setting you try; ' +
+    'the gain appears here from those measurements only, never from estimates.';
 }
 $('range').addEventListener('change', refresh);
 refresh(); setInterval(refresh, 5000);

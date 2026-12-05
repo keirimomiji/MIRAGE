@@ -96,7 +96,44 @@ def store(db, t, gpu, adapters, apps):
     db.commit()
 
 
-def summary(db, seconds, now=None, points=240):
+def game_sessions(results_dir=ROOT / "results"):
+    """EXP-002 captures (newest first) from results/EXP-002-*.json."""
+    out = []
+    for p in sorted(Path(results_dir).glob("EXP-002-*.json"), reverse=True):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            s = d["raw"]["summary"]
+            if "error" not in s:
+                out.append({"utc": d["utc"], "process": d["raw"]["process"], "label": d["raw"]["label"], **s})
+        except (OSError, ValueError, KeyError):
+            continue  # a broken file must not break the dashboard
+    return out
+
+
+def measured_gains(sessions):
+    """Per game: each option's median FPS vs the same game's 'native' captures. Measured only."""
+    import statistics as st
+    by = {}
+    for s in sessions:
+        by.setdefault(s["process"], {}).setdefault(s["label"], []).append(s)
+    gains = []
+    for proc, labels in by.items():
+        native = labels.get("native")
+        if not native:
+            continue
+        base = st.median(x["rendered_fps"] for x in native)
+        for label, runs in labels.items():
+            if label == "native":
+                continue
+            fps = st.median(x["rendered_fps"] for x in runs)
+            shown = [x["displayed_fps"] for x in runs if x.get("displayed_fps")]
+            gains.append({"process": proc, "label": label, "captures": len(runs), "native_fps": base,
+                          "rendered_fps": fps, "rendered_x": round(fps / base, 2),
+                          "displayed_x": round(st.median(shown) / base, 2) if shown else None})
+    return gains
+
+
+def summary(db, seconds, now=None, points=240, sessions=()):
     now = now or time.time()
     t0 = now - seconds
     step = max(INTERVAL_S, seconds / points)
@@ -115,8 +152,8 @@ def summary(db, seconds, now=None, points=240):
         "average": dict(zip(["util", "temp", "temp_max", "mem_used", "samples"], avg)),
         "series": [{"t": t, "util": u, "temp": c} for t, u, c in series],
         "apps": [dict(zip(["name", "util_avg", "util_max", "vram_avg", "vram_max", "active_min"], r)) for r in apps],
-        # Savings are only ever reported from measured experiments. None exist yet.
-        "savings": [],
+        "sessions": list(sessions)[:20],
+        "savings": measured_gains(sessions),  # only ever from measured captures
     }
 
 
@@ -159,7 +196,8 @@ def serve(port=17865, app=False):
                     self.send_error(400)
                     return
                 with lock:
-                    body = json.dumps(summary(db, max(60.0, min(seconds, 365 * 86400)))).encode()
+                    body = json.dumps(summary(db, max(60.0, min(seconds, 365 * 86400)),
+                                              sessions=game_sessions())).encode()
                 ctype = "application/json"
             else:
                 self.send_error(404)
