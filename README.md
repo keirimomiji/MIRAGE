@@ -21,7 +21,11 @@ First experiment: does NVIDIA's neural texture compression actually save video m
 RTX 4060 at the same image quality as standard BC7 textures, and what does it cost per frame?
 ([EXP-001](docs/experiments/EXP-001-ntc-8gb.md))
 
-**Status:** Phase 1 — EXP-001 CPU-side baseline. Start with the
+**First result (negative):** on NVIDIA's sample materials, neural texture compression could not match
+standard BC7 quality within half the memory at any tested setting, so MIRAGE is not pursuing it
+([F-006](docs/failure-log.md#f-006)).
+
+**Status:** EXP-001 complete; choosing the next experiment. Start with the
 [feasibility report](docs/phase0-feasibility-report.md). Test machine: RTX 4060 8 GB, Intel UHD 770,
 Windows 11.
 

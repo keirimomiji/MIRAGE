@@ -1,0 +1,871 @@
+{
+  "experiment": "EXP-001-ntc-h1",
+  "utc": "2026-12-05T12:52:59.419161+00:00",
+  "environment": {
+    "git_commit": "78f5537de75cd200274ff191de77484703e85776",
+    "git_dirty": true,
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 4060, 610.88, 8188 MiB"
+  },
+  "raw": {
+    "baseline_file": "EXP-001-bc-baseline-20261204T175326Z.json",
+    "materials": {
+      "MetalPlates013": {
+        "points": [
+          {
+            "bpp": 2,
+            "bytes": 951828,
+            "material_flip_mean": 0.03842514008283615,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 37.18508119091585,
+                "flip_mean": 0.042324818670749664
+              },
+              "Normal": {
+                "psnr_db": 35.36289177998228,
+                "flip_mean": 0.053399670869112015,
+                "normal_angle_deg": 2.4304193157563674
+              },
+              "Occlusion": {
+                "psnr_db": 46.362245169885824,
+                "flip_mean": 0.018667306751012802
+              },
+              "Roughness": {
+                "psnr_db": 34.152667106685904,
+                "flip_mean": 0.05058363825082779
+              },
+              "Metalness": {
+                "psnr_db": 31.975453026756018,
+                "flip_mean": 0.037856798619031906
+              },
+              "Displacement": {
+                "psnr_db": 43.53685734645339,
+                "flip_mean": 0.02771860733628273
+              }
+            }
+          },
+          {
+            "bpp": 3,
+            "bytes": 1420920,
+            "material_flip_mean": 0.03271356256057819,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 38.2323219208692,
+                "flip_mean": 0.03693857789039612
+              },
+              "Normal": {
+                "psnr_db": 35.94088291288774,
+                "flip_mean": 0.04726749286055565,
+                "normal_angle_deg": 2.2954649778495764
+              },
+              "Occlusion": {
+                "psnr_db": 46.60050974513271,
+                "flip_mean": 0.01766374334692955
+              },
+              "Roughness": {
+                "psnr_db": 35.42190671759555,
+                "flip_mean": 0.04047933220863342
+              },
+              "Metalness": {
+                "psnr_db": 33.7390394097279,
+                "flip_mean": 0.02620881423354149
+              },
+              "Displacement": {
+                "psnr_db": 43.503011532460675,
+                "flip_mean": 0.027723414823412895
+              }
+            }
+          },
+          {
+            "bpp": 4,
+            "bytes": 2120280,
+            "material_flip_mean": 0.02893150256325801,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 39.62734492548571,
+                "flip_mean": 0.03213982284069061
+              },
+              "Normal": {
+                "psnr_db": 36.776191984111804,
+                "flip_mean": 0.043007757514715195,
+                "normal_angle_deg": 2.103481038767822
+              },
+              "Occlusion": {
+                "psnr_db": 47.597600329635114,
+                "flip_mean": 0.01747899316251278
+              },
+              "Roughness": {
+                "psnr_db": 37.034687124016145,
+                "flip_mean": 0.033424828201532364
+              },
+              "Metalness": {
+                "psnr_db": 36.23097725751529,
+                "flip_mean": 0.023139357566833496
+              },
+              "Displacement": {
+                "psnr_db": 44.70659459121353,
+                "flip_mean": 0.024398256093263626
+              }
+            }
+          },
+          {
+            "bpp": 5,
+            "bytes": 2819644,
+            "material_flip_mean": 0.026394825739165146,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 40.63807817117747,
+                "flip_mean": 0.029748782515525818
+              },
+              "Normal": {
+                "psnr_db": 37.64876437354059,
+                "flip_mean": 0.037910010665655136,
+                "normal_angle_deg": 1.9288273586883675
+              },
+              "Occlusion": {
+                "psnr_db": 48.13542515900878,
+                "flip_mean": 0.016046946868300438
+              },
+              "Roughness": {
+                "psnr_db": 38.18417585598401,
+                "flip_mean": 0.029397500678896904
+              },
+              "Metalness": {
+                "psnr_db": 37.599115613889936,
+                "flip_mean": 0.021112967282533646
+              },
+              "Displacement": {
+                "psnr_db": 45.14132802366713,
+                "flip_mean": 0.02415274642407894
+              }
+            }
+          },
+          {
+            "bpp": 6,
+            "bytes": 3742576,
+            "material_flip_mean": 0.02379196820159753,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 41.50656407909477,
+                "flip_mean": 0.027834614738821983
+              },
+              "Normal": {
+                "psnr_db": 38.31241463171106,
+                "flip_mean": 0.032666049897670746,
+                "normal_angle_deg": 1.7904086534926933
+              },
+              "Occlusion": {
+                "psnr_db": 48.7839791020898,
+                "flip_mean": 0.014622209593653679
+              },
+              "Roughness": {
+                "psnr_db": 39.02230654623526,
+                "flip_mean": 0.02665332704782486
+              },
+              "Metalness": {
+                "psnr_db": 38.85693779195664,
+                "flip_mean": 0.01880677603185177
+              },
+              "Displacement": {
+                "psnr_db": 45.45531583058356,
+                "flip_mean": 0.022168831899762154
+              }
+            }
+          },
+          {
+            "bpp": 8,
+            "bytes": 3742576,
+            "material_flip_mean": 0.026282912430663902,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 41.43233262142023,
+                "flip_mean": 0.028511127457022667
+              },
+              "Normal": {
+                "psnr_db": 38.53865554669476,
+                "flip_mean": 0.03380964323878288,
+                "normal_angle_deg": 1.756125220133421
+              },
+              "Occlusion": {
+                "psnr_db": 46.67269551526904,
+                "flip_mean": 0.024788228794932365
+              },
+              "Roughness": {
+                "psnr_db": 39.147083614374175,
+                "flip_mean": 0.026079945266246796
+              },
+              "Metalness": {
+                "psnr_db": 38.97737546719596,
+                "flip_mean": 0.02054210565984249
+              },
+              "Displacement": {
+                "psnr_db": 45.393675662497586,
+                "flip_mean": 0.02396642416715622
+              }
+            }
+          },
+          {
+            "bpp": 10,
+            "bytes": 5615168,
+            "material_flip_mean": 0.021623844901720684,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 42.62374341242414,
+                "flip_mean": 0.025525832548737526
+              },
+              "Normal": {
+                "psnr_db": 40.33525588672105,
+                "flip_mean": 0.02730378322303295,
+                "normal_angle_deg": 1.4404327004310657
+              },
+              "Occlusion": {
+                "psnr_db": 49.08912939632743,
+                "flip_mean": 0.013265607878565788
+              },
+              "Roughness": {
+                "psnr_db": 40.50952254587087,
+                "flip_mean": 0.021813465282320976
+              },
+              "Metalness": {
+                "psnr_db": 40.940215738026055,
+                "flip_mean": 0.020331043750047684
+              },
+              "Displacement": {
+                "psnr_db": 45.669304858016915,
+                "flip_mean": 0.02150333672761917
+              }
+            }
+          },
+          {
+            "bpp": 12,
+            "bytes": 5615168,
+            "material_flip_mean": 0.020704912176976602,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 42.70467165449147,
+                "flip_mean": 0.02482614479959011
+              },
+              "Normal": {
+                "psnr_db": 40.098700532228975,
+                "flip_mean": 0.027277709916234016,
+                "normal_angle_deg": 1.4772872526716052
+              },
+              "Occlusion": {
+                "psnr_db": 48.87527303800945,
+                "flip_mean": 0.013737709261476994
+              },
+              "Roughness": {
+                "psnr_db": 40.45347323147105,
+                "flip_mean": 0.021726438775658607
+              },
+              "Metalness": {
+                "psnr_db": 41.26313050400175,
+                "flip_mean": 0.014875093474984169
+              },
+              "Displacement": {
+                "psnr_db": 45.56146466328548,
+                "flip_mean": 0.02178637683391571
+              }
+            }
+          },
+          {
+            "bpp": 14,
+            "bytes": 8383284,
+            "material_flip_mean": 0.018760249639550846,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 44.645703121262,
+                "flip_mean": 0.02198169194161892
+              },
+              "Normal": {
+                "psnr_db": 42.30003396086645,
+                "flip_mean": 0.026364775374531746,
+                "normal_angle_deg": 1.1616769348295206
+              },
+              "Occlusion": {
+                "psnr_db": 49.84484361440507,
+                "flip_mean": 0.01163330115377903
+              },
+              "Roughness": {
+                "psnr_db": 42.47037223593645,
+                "flip_mean": 0.01892489567399025
+              },
+              "Metalness": {
+                "psnr_db": 43.12356902653338,
+                "flip_mean": 0.013914769515395164
+              },
+              "Displacement": {
+                "psnr_db": 46.38069855805143,
+                "flip_mean": 0.01974206417798996
+              }
+            }
+          }
+        ],
+        "h1": {
+          "sdk_manifest": {
+            "reached": false,
+            "ratio": null,
+            "bpp": null
+          },
+          "packed": {
+            "reached": false,
+            "ratio": null,
+            "bpp": null
+          }
+        }
+      },
+      "PavingStones070": {
+        "points": [
+          {
+            "bpp": 2,
+            "bytes": 951732,
+            "material_flip_mean": 0.0811385802924633,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 25.145397175692207,
+                "flip_mean": 0.11010085046291351
+              },
+              "Normal": {
+                "psnr_db": 24.018062129666756,
+                "flip_mean": 0.14627663791179657,
+                "normal_angle_deg": 9.165402396188004
+              },
+              "Occlusion": {
+                "psnr_db": 30.25142386367977,
+                "flip_mean": 0.05083268880844116
+              },
+              "Roughness": {
+                "psnr_db": 33.68704820573795,
+                "flip_mean": 0.05311095342040062
+              },
+              "Displacement": {
+                "psnr_db": 37.26637489156629,
+                "flip_mean": 0.04537177085876465
+              }
+            }
+          },
+          {
+            "bpp": 3,
+            "bytes": 1420820,
+            "material_flip_mean": 0.071534676104784,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 26.597630228127024,
+                "flip_mean": 0.0990133211016655
+              },
+              "Normal": {
+                "psnr_db": 24.976279971993833,
+                "flip_mean": 0.12116525322198868,
+                "normal_angle_deg": 8.12996678485937
+              },
+              "Occlusion": {
+                "psnr_db": 31.23565641374606,
+                "flip_mean": 0.04934655874967575
+              },
+              "Roughness": {
+                "psnr_db": 34.36940588501199,
+                "flip_mean": 0.04814878851175308
+              },
+              "Displacement": {
+                "psnr_db": 38.10241756101755,
+                "flip_mean": 0.03999945893883705
+              }
+            }
+          },
+          {
+            "bpp": 4,
+            "bytes": 2120184,
+            "material_flip_mean": 0.06121938452124596,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 28.414047646611614,
+                "flip_mean": 0.08373422175645828
+              },
+              "Normal": {
+                "psnr_db": 26.518202678483146,
+                "flip_mean": 0.09758853167295456,
+                "normal_angle_deg": 6.82628544413164
+              },
+              "Occlusion": {
+                "psnr_db": 32.38616318736441,
+                "flip_mean": 0.04332759231328964
+              },
+              "Roughness": {
+                "psnr_db": 35.030232169103364,
+                "flip_mean": 0.0438908226788044
+              },
+              "Displacement": {
+                "psnr_db": 38.69430287187121,
+                "flip_mean": 0.0375557541847229
+              }
+            }
+          },
+          {
+            "bpp": 5,
+            "bytes": 2819544,
+            "material_flip_mean": 0.05461444929242134,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 30.10404695899517,
+                "flip_mean": 0.07518087327480316
+              },
+              "Normal": {
+                "psnr_db": 27.89018483568645,
+                "flip_mean": 0.0834258571267128,
+                "normal_angle_deg": 5.86563368160921
+              },
+              "Occlusion": {
+                "psnr_db": 33.42956024810191,
+                "flip_mean": 0.03773743286728859
+              },
+              "Roughness": {
+                "psnr_db": 35.560932621407346,
+                "flip_mean": 0.04059559106826782
+              },
+              "Displacement": {
+                "psnr_db": 39.04554557844799,
+                "flip_mean": 0.03613249212503433
+              }
+            }
+          },
+          {
+            "bpp": 6,
+            "bytes": 3742480,
+            "material_flip_mean": 0.048487760871648786,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 31.971018949945314,
+                "flip_mean": 0.06802256405353546
+              },
+              "Normal": {
+                "psnr_db": 28.66518445647966,
+                "flip_mean": 0.07191768288612366,
+                "normal_angle_deg": 5.360057832875548
+              },
+              "Occlusion": {
+                "psnr_db": 34.47567105758802,
+                "flip_mean": 0.03329574316740036
+              },
+              "Roughness": {
+                "psnr_db": 36.05533334232061,
+                "flip_mean": 0.03649530187249184
+              },
+              "Displacement": {
+                "psnr_db": 39.45517761868734,
+                "flip_mean": 0.03270751237869263
+              }
+            }
+          },
+          {
+            "bpp": 8,
+            "bytes": 3742480,
+            "material_flip_mean": 0.04801206290721893,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 32.07149568195673,
+                "flip_mean": 0.06823639571666718
+              },
+              "Normal": {
+                "psnr_db": 28.684301948777247,
+                "flip_mean": 0.07040560990571976,
+                "normal_angle_deg": 5.329911053106912
+              },
+              "Occlusion": {
+                "psnr_db": 34.550073964977116,
+                "flip_mean": 0.03181954100728035
+              },
+              "Roughness": {
+                "psnr_db": 36.0650811531862,
+                "flip_mean": 0.03649427741765976
+              },
+              "Displacement": {
+                "psnr_db": 39.73420896970967,
+                "flip_mean": 0.033104490488767624
+              }
+            }
+          },
+          {
+            "bpp": 10,
+            "bytes": 5615068,
+            "material_flip_mean": 0.03801317401230335,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 34.86328743081136,
+                "flip_mean": 0.055728618055582047
+              },
+              "Normal": {
+                "psnr_db": 31.198323139448334,
+                "flip_mean": 0.05306760594248772,
+                "normal_angle_deg": 3.872155385313151
+              },
+              "Occlusion": {
+                "psnr_db": 36.153062414860095,
+                "flip_mean": 0.027125606313347816
+              },
+              "Roughness": {
+                "psnr_db": 37.512558771459844,
+                "flip_mean": 0.02764734998345375
+              },
+              "Displacement": {
+                "psnr_db": 41.27486115133011,
+                "flip_mean": 0.02649668976664543
+              }
+            }
+          },
+          {
+            "bpp": 12,
+            "bytes": 5584108,
+            "material_flip_mean": 0.03826877810060978,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 34.47279524950383,
+                "flip_mean": 0.05607651546597481
+              },
+              "Normal": {
+                "psnr_db": 31.285884292716727,
+                "flip_mean": 0.0536537691950798,
+                "normal_angle_deg": 3.8890300084973664
+              },
+              "Occlusion": {
+                "psnr_db": 35.833461815878266,
+                "flip_mean": 0.027303293347358704
+              },
+              "Roughness": {
+                "psnr_db": 37.33962013649247,
+                "flip_mean": 0.02824769914150238
+              },
+              "Displacement": {
+                "psnr_db": 41.27450899685737,
+                "flip_mean": 0.0260626133531332
+              }
+            }
+          },
+          {
+            "bpp": 14,
+            "bytes": 8411556,
+            "material_flip_mean": 0.029913976788520813,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 37.26711000300685,
+                "flip_mean": 0.04373475909233093
+              },
+              "Normal": {
+                "psnr_db": 35.09854888367568,
+                "flip_mean": 0.04125776141881943,
+                "normal_angle_deg": 2.518513546323379
+              },
+              "Occlusion": {
+                "psnr_db": 38.91496751973285,
+                "flip_mean": 0.020728634670376778
+              },
+              "Roughness": {
+                "psnr_db": 39.23916132939607,
+                "flip_mean": 0.020987261086702347
+              },
+              "Displacement": {
+                "psnr_db": 42.483522221270995,
+                "flip_mean": 0.02286146767437458
+              }
+            }
+          }
+        ],
+        "h1": {
+          "sdk_manifest": {
+            "reached": false,
+            "ratio": null,
+            "bpp": null
+          },
+          "packed": {
+            "reached": false,
+            "ratio": null,
+            "bpp": null
+          }
+        }
+      },
+      "Tiles135D": {
+        "points": [
+          {
+            "bpp": 2,
+            "bytes": 951728,
+            "material_flip_mean": 0.05350467003881931,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 36.96531720493171,
+                "flip_mean": 0.0504370741546154
+              },
+              "Normal": {
+                "psnr_db": 31.816963277137308,
+                "flip_mean": 0.07576250284910202,
+                "normal_angle_deg": 3.6143062786633386
+              },
+              "Occlusion": {
+                "psnr_db": 40.06288737609459,
+                "flip_mean": 0.02641999162733555
+              },
+              "Roughness": {
+                "psnr_db": 29.249878259862605,
+                "flip_mean": 0.0666324719786644
+              },
+              "Displacement": {
+                "psnr_db": 36.58890749502142,
+                "flip_mean": 0.048271309584379196
+              }
+            }
+          },
+          {
+            "bpp": 3,
+            "bytes": 1420820,
+            "material_flip_mean": 0.047478305920958516,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 37.783196596216825,
+                "flip_mean": 0.04509643092751503
+              },
+              "Normal": {
+                "psnr_db": 32.85048179627537,
+                "flip_mean": 0.06490885466337204,
+                "normal_angle_deg": 3.2333965999548546
+              },
+              "Occlusion": {
+                "psnr_db": 40.93651033645577,
+                "flip_mean": 0.026023300364613533
+              },
+              "Roughness": {
+                "psnr_db": 30.3595953040923,
+                "flip_mean": 0.05627625435590744
+              },
+              "Displacement": {
+                "psnr_db": 37.413817456622084,
+                "flip_mean": 0.04508668929338455
+              }
+            }
+          },
+          {
+            "bpp": 4,
+            "bytes": 2120180,
+            "material_flip_mean": 0.0394412849098444,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 39.22737743271389,
+                "flip_mean": 0.0373108796775341
+              },
+              "Normal": {
+                "psnr_db": 34.28196605491634,
+                "flip_mean": 0.05275962874293327,
+                "normal_angle_deg": 2.7508784856931223
+              },
+              "Occlusion": {
+                "psnr_db": 41.89858949320027,
+                "flip_mean": 0.023452116176486015
+              },
+              "Roughness": {
+                "psnr_db": 32.104014759931026,
+                "flip_mean": 0.04560837149620056
+              },
+              "Displacement": {
+                "psnr_db": 38.75782688601957,
+                "flip_mean": 0.03807542845606804
+              }
+            }
+          },
+          {
+            "bpp": 5,
+            "bytes": 2819544,
+            "material_flip_mean": 0.03555599972605705,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 40.3646390042294,
+                "flip_mean": 0.033638257533311844
+              },
+              "Normal": {
+                "psnr_db": 35.35134085725383,
+                "flip_mean": 0.048611223697662354,
+                "normal_angle_deg": 2.4558003598702887
+              },
+              "Occlusion": {
+                "psnr_db": 42.5138765972007,
+                "flip_mean": 0.02215588465332985
+              },
+              "Roughness": {
+                "psnr_db": 33.463786904941486,
+                "flip_mean": 0.040463533252477646
+              },
+              "Displacement": {
+                "psnr_db": 39.80233040302689,
+                "flip_mean": 0.03291109949350357
+              }
+            }
+          },
+          {
+            "bpp": 6,
+            "bytes": 3742476,
+            "material_flip_mean": 0.03235206790268421,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 41.09452869325339,
+                "flip_mean": 0.031726960092782974
+              },
+              "Normal": {
+                "psnr_db": 36.41036716767549,
+                "flip_mean": 0.0412091389298439,
+                "normal_angle_deg": 2.186808596183234
+              },
+              "Occlusion": {
+                "psnr_db": 42.900786953437844,
+                "flip_mean": 0.020525546744465828
+              },
+              "Roughness": {
+                "psnr_db": 34.56393652394756,
+                "flip_mean": 0.03692520409822464
+              },
+              "Displacement": {
+                "psnr_db": 40.185510967282326,
+                "flip_mean": 0.031373489648103714
+              }
+            }
+          },
+          {
+            "bpp": 8,
+            "bytes": 3742476,
+            "material_flip_mean": 0.03245088122785091,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 40.94911827998732,
+                "flip_mean": 0.03278374299407005
+              },
+              "Normal": {
+                "psnr_db": 36.390216123015996,
+                "flip_mean": 0.040740542113780975,
+                "normal_angle_deg": 2.1903967872121006
+              },
+              "Occlusion": {
+                "psnr_db": 43.08480347974172,
+                "flip_mean": 0.020351022481918335
+              },
+              "Roughness": {
+                "psnr_db": 34.48222061225014,
+                "flip_mean": 0.03758034482598305
+              },
+              "Displacement": {
+                "psnr_db": 40.29363035647634,
+                "flip_mean": 0.03079875372350216
+              }
+            }
+          },
+          {
+            "bpp": 10,
+            "bytes": 5615068,
+            "material_flip_mean": 0.027955086156725883,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 42.137722141809036,
+                "flip_mean": 0.02818731591105461
+              },
+              "Normal": {
+                "psnr_db": 38.37466800225143,
+                "flip_mean": 0.03467497602105141,
+                "normal_angle_deg": 1.7562936181270485
+              },
+              "Occlusion": {
+                "psnr_db": 43.92892567599266,
+                "flip_mean": 0.018316464498639107
+              },
+              "Roughness": {
+                "psnr_db": 36.06006393845964,
+                "flip_mean": 0.03083614446222782
+              },
+              "Displacement": {
+                "psnr_db": 41.37084390431393,
+                "flip_mean": 0.02776052989065647
+              }
+            }
+          },
+          {
+            "bpp": 12,
+            "bytes": 5615068,
+            "material_flip_mean": 0.028230739757418633,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 42.24002099694005,
+                "flip_mean": 0.02780541218817234
+              },
+              "Normal": {
+                "psnr_db": 38.45051649210442,
+                "flip_mean": 0.03430121764540672,
+                "normal_angle_deg": 1.743072357243018
+              },
+              "Occlusion": {
+                "psnr_db": 43.766045371474284,
+                "flip_mean": 0.01942978799343109
+              },
+              "Roughness": {
+                "psnr_db": 35.9360663898335,
+                "flip_mean": 0.031366463750600815
+              },
+              "Displacement": {
+                "psnr_db": 41.11209962570492,
+                "flip_mean": 0.028250817209482193
+              }
+            }
+          },
+          {
+            "bpp": 14,
+            "bytes": 8411556,
+            "material_flip_mean": 0.02315019052475691,
+            "channels": {
+              "Albedo": {
+                "psnr_db": 44.56112489818308,
+                "flip_mean": 0.023441720753908157
+              },
+              "Normal": {
+                "psnr_db": 40.3867577305251,
+                "flip_mean": 0.029021698981523514,
+                "normal_angle_deg": 1.4055138927469941
+              },
+              "Occlusion": {
+                "psnr_db": 45.76361340803849,
+                "flip_mean": 0.014299745671451092
+              },
+              "Roughness": {
+                "psnr_db": 39.39695210135738,
+                "flip_mean": 0.025153785943984985
+              },
+              "Displacement": {
+                "psnr_db": 43.14456776948438,
+                "flip_mean": 0.023834001272916794
+              }
+            }
+          }
+        ],
+        "h1": {
+          "sdk_manifest": {
+            "reached": false,
+            "ratio": null,
+            "bpp": null
+          },
+          "packed": {
+            "reached": false,
+            "ratio": null,
+            "bpp": null
+          }
+        }
+      }
+    },
+    "verdict": {
+      "per_layout": {
+        "sdk_manifest": {
+          "median_ratio": Infinity,
+          "holds": false
+        },
+        "packed": {
+          "median_ratio": Infinity,
+          "holds": false
+        }
+      },
+      "complete": true,
+      "h1_holds": false
+    }
+  }
+}

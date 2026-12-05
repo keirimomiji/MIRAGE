@@ -20,6 +20,14 @@ reads it from.
 clock-frequency tuning, which MIRAGE safety rules forbid, and it needs power telemetry (F-001).
 Parameter-only tuning remains allowed.
 
+## F-006
+
+**2026-12-05 — EXP-001 H1 fails: NTC does not match BCn quality within half the memory.** On the three
+SDK sample materials, at 2–14 bpp with default settings (SDK v0.10.1 beta, RTX 4060, WSL2), NTC's ꟻLIP
+stayed 1.2–4.9× worse than maximum-quality BCn (1.2–2.4× at 14 bpp). NTC is far smaller (0.9–8 MiB vs 18.7–21.3 MiB) but at
+visibly lower quality. Pipeline verified against `ntc-cli`'s own PSNR. Pre-registered consequence:
+NTC line abandoned for MIRAGE. Details: [EXP-001](experiments/EXP-001-ntc-8gb.md).
+
 ## F-005
 
 **2026-12-04 — Normal-map metric artefact in the first BCn baseline run.** ꟻLIP/PSNR were computed on the

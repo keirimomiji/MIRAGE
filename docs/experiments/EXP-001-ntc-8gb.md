@@ -1,7 +1,7 @@
 # EXP-001 — Neural texture compression vs BC7 on a desktop RTX 4060 (8 GB)
 
-Status: **approved (Gate 0)** — CPU-side preparation only; GPU runs need Gate 1.
-**Blocked:** Smart App Control prevents the NTC tools from running ([F-004](../failure-log.md#f-004)).
+Status: **done — H1 fails; NTC line abandoned** (2026-12-05). H2 not run (moot).
+H1 ran in WSL2 because Smart App Control blocks the Windows tools ([F-004](../failure-log.md#f-004)).
 Created: 2026-12-04 · Gate 0 approved by: project owner, in chat, 2026-12-04 (scope narrowed to
 measurement-first; EXP-001 design and toolchain installs approved)
 
@@ -80,7 +80,26 @@ before MIRAGE invests in anything built on top of it.
 | Tiles135D | packed | 28 | 18.67 | 0.0193 | 1.32° |
 
 Neither layout dominates: *packed* is smaller only for the one material with a metalness map, and its
-ꟻLIP is worse for all three. NTC data: none yet (blocked, F-004; WSL2 route in progress).
+ꟻLIP is worse for all three.
+
+**NTC, H1 (GPU, measured 2026-12-04, WSL2 `ntc-cli` 8311b54, default training settings):**
+compression record `results/EXP-001-20261204T190212Z.json` (guarded run: completed, max 66 °C, owner
+approval at the terminal); scoring `results/EXP-001-ntc-h1-20261205T125259Z.json`. An earlier attempt
+(`…183323Z.json`) failed in 15 s on a script bug (missing `--bcFormat none`) and produced no data.
+
+| Requested bpp | File MiB (all three materials, ±0.03) | ꟻLIP MetalPlates | ꟻLIP PavingStones | ꟻLIP Tiles |
+|---|---|---|---|---|
+| 2 | 0.91 | 0.0384 | 0.0811 | 0.0535 |
+| 4 | 2.02 | 0.0289 | 0.0612 | 0.0394 |
+| 6 | 3.57 | 0.0238 | 0.0485 | 0.0324 |
+| 8 | 3.57 (same shape chosen as 6) | 0.0263 | 0.0480 | 0.0325 |
+| 10 | 5.35 | 0.0216 | 0.0380 | 0.0280 |
+| 12 | 5.35 | 0.0207 | 0.0383 | 0.0282 |
+| 14 | 8.00 | 0.0188 | 0.0299 | 0.0232 |
+| **BCn (best layout)** | **18.67–21.33** | **0.0079** | **0.0184** | **0.0110** |
+
+(3 and 5 bpp in the result file.) Cross-check: `ntc-cli`'s own per-texture mip-0 PSNR agrees with ours
+within ~0.5 dB (e.g. PavingStones 6 bpp colour 32.4 vs 32.0 dB), so the scoring pipeline is not the cause.
 
 ## 10. Energy and memory
 
@@ -95,10 +114,26 @@ Memory: measured as above. **Energy: not measurable** — NVML power is not supp
 - BC7 encoder setting choice moves the baseline; we use the highest-quality setting and say so.
 - ꟻLIP on non-colour channels (normals, roughness) is an imperfect proxy for shaded appearance.
 - One GPU, one driver: no generalisation to other cards.
+- Only three sample materials, all detailed photo-scanned surfaces; smoother materials may favour NTC.
+- Sources are JPEGs: their noise is detail both codecs must reproduce. NTC's own docs say PSNR depends
+  strongly on texture detail.
+- NTC used default training settings of a **beta** SDK (v0.10.1); later versions may do better.
+- The BCn baseline is BC7 at maximum encoder quality — the strongest fair baseline, not the average game.
+- `--bitsPerPixel` selects discrete latent shapes, so some requested levels share a size (6/8, 10/12).
+- Untested 16–20 bpp: at 14 bpp NTC is already at 43% of BCn's bytes with ꟻLIP 1.2–2.4× worse; reaching
+  BCn quality within 50% looks out of reach (extrapolation, not measured).
 
 ## 12. Conclusion
 
-Pending. Decision rule fixed now:
+**H1 fails** (pre-registered rule): on no material and at no tested bitrate does NTC reach the BCn
+baseline's ꟻLIP, against either layout. At NVIDIA's "sufficient" quality band (35–40 dB) NTC does use far
+less memory (≈ 3.6 MiB vs 18.7 MiB at 6 bpp), but that is a *lower* quality than these BCn textures, so it
+is a quality-for-memory trade, not a free saving. H2 (frame-time cost) is moot and was not run.
+
+**Recommendation: abandon the NTC line for MIRAGE**, as pre-registered. Revisit only if a later SDK
+version or independent results show BCn-equivalent quality at ≤ 50% memory.
+
+Decision rule (fixed before data):
 - H1 and H2 hold → continue: measure a VRAM-constrained scene end to end (does NTC avoid spilling past 8 GB?).
 - H1 holds, H2 fails → revise: test Inference on Feedback; otherwise report "VRAM saving not affordable on 4060".
 - H1 fails → abandon the NTC line for MIRAGE.
