@@ -29,6 +29,10 @@ class Summary(unittest.TestCase):
         s = summarize_frames([row(10, 9)] * 99 + [row(50, 9)])
         self.assertEqual(s["one_percent_low_fps"], 20.0)
 
+    def test_displayed_p99_catches_on_screen_hitch(self):
+        s = summarize_frames([row(10, 9, shown=10)] * 99 + [row(10, 9, shown=80)])
+        self.assertEqual(s["displayed_p99_ms"], 80.0)
+
     def test_empty(self):
         self.assertIn("error", summarize_frames([]))
 

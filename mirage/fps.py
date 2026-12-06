@@ -63,6 +63,9 @@ def summarize_frames(rows):
         "one_percent_low_fps": round(1000 / times[min(len(times) - 1, int(len(times) * 0.99))], 1),
         "median_frame_ms": round(statistics.median(times), 2),
         "displayed_fps": round(len(displayed) / (sum(displayed) / 1000), 1) if displayed else None,
+        # stutter on screen: valid with any frame generation, since every shown frame counts (EXP-003)
+        "displayed_p99_ms": round(sorted(displayed)[min(len(displayed) - 1, int(len(displayed) * 0.99))], 2)
+                            if displayed else None,
         "gpu_busy_share": round(gpu_share, 3) if gpu_share is not None else None,
         "bottleneck": None if gpu_share is None else
                       "GPU" if gpu_share >= GPU_BOUND else "CPU" if gpu_share <= CPU_BOUND else "mixed",

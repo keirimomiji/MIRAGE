@@ -32,7 +32,6 @@ Windows 11.
 ## Layout
 
 ```
-CONTRIBUTING.md           project rules: safety, integrity, ethics
 docs/research/            survey of existing work, ranked candidate experiments
 docs/experiments/         one pre-registered file per experiment (12-section template)
 docs/registry.md          experiment registry
